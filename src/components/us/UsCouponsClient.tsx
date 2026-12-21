@@ -206,7 +206,7 @@ export function UsCouponsClient({ result }: { result: FeedicoFetchResult }) {
                   <span className="font-semibold text-ink">
                     {filtered.length}
                   </span>{" "}
-                  Feedico coupons
+                  Coupons
                 </p>
                 {(query ||
                   selectedStore !== "All" ||

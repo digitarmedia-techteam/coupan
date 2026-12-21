@@ -6,7 +6,7 @@ export const SITE_URL = "https://cheaperbox.com";
 export const SITE_DESCRIPTION =
   "Save more with verified coupons, promo codes, and exclusive deals from top brands on cheaperbox.com.";
 export const FEEDICO_SITE_VERIFICATION =
-  "73ac7dd9c146508b576357b2b69adfee25827d205e83a3c4";
+  "4ed01e6a3f996065e7e5d8c637dca2e142914e42cfccd4f5";
 
 export const SITE_KEYWORDS = [
   "cheaperbox.com",
