@@ -23,9 +23,9 @@ import { getTrendingBrands } from "@/server/repositories/stores.repo";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = buildPageMetadata({
   title: "Blog",
-  description: "Shopping guides, money-saving tips, and sale alerts from CrazyOffers.",
+  description: "Shopping guides, money-saving tips, and sale alerts from cheaperbox.com.",
   path: "/blog",
-  keywords: ["shopping guides", "saving tips", "sale alerts", "CrazyOffers blog"],
+  keywords: ["shopping guides", "saving tips", "sale alerts", "cheaperbox.com blog"],
 });
 
 export default async function BlogPage() {

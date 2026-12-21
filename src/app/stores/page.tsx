@@ -11,9 +11,9 @@ import { getStores } from "@/server/repositories/stores.repo";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = buildPageMetadata({
   title: "All Stores",
-  description: "Explore partner brands, verified coupon codes, and active deals on CrazyOffers.",
+  description: "Explore partner brands, verified coupon codes, and active deals on cheaperbox.com.",
   path: "/stores",
-  keywords: ["coupon stores", "brand directory", "partner brands", "CrazyOffers stores"],
+  keywords: ["coupon stores", "brand directory", "partner brands", "cheaperbox.com stores"],
 });
 
 export default async function StoresPage() {

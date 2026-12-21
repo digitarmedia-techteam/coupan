@@ -1,16 +1,16 @@
-# CrazyOffers
-> CrazyOffers (https://crazyoffers.in/) is a free coupon, promo code, and deals marketplace offering verified discounts across global and US brands.
+# cheaperbox.com
+> cheaperbox.com (https://cheaperbox.com/) is a free coupon, promo code, and deals marketplace offering verified discounts across global and US brands.
 
 ## Public Pages
-- [Home](https://crazyoffers.in/): Featured verified coupon codes, trust highlights, and top partner brands.
-- [US Coupons](https://crazyoffers.in/us): Dedicated United States promo codes and live affiliate offers.
-- [Deals](https://crazyoffers.in/deals): Filterable catalog of brand sales, promo codes, and expiring deals.
-- [All Stores](https://crazyoffers.in/stores): Directory of partner brands with active coupon counts and categories.
-- [Blog & Guides](https://crazyoffers.in/blog): Shopping guides, bank offer tips, and seasonal sale calendars.
-- [Offer Wall](https://crazyoffers.in/edge): Interactive rewards and offer wall.
+- [Home](https://cheaperbox.com/): Featured verified coupon codes, trust highlights, and top partner brands.
+- [US Coupons](https://cheaperbox.com/us): Dedicated United States promo codes and live affiliate offers.
+- [Deals](https://cheaperbox.com/deals): Filterable catalog of brand sales, promo codes, and expiring deals.
+- [All Stores](https://cheaperbox.com/stores): Directory of partner brands with active coupon counts and categories.
+- [Blog & Guides](https://cheaperbox.com/blog): Shopping guides, bank offer tips, and seasonal sale calendars.
+- [Offer Wall](https://cheaperbox.com/edge): Interactive rewards and offer wall.
 
 ## Key Facts
-- Domain: https://crazyoffers.in/
+- Domain: https://cheaperbox.com/
 - Cost: Free for shoppers; no subscription required.
-- Sitemap: https://crazyoffers.in/sitemap.xml
-- Robots: https://crazyoffers.in/robots.txt
+- Sitemap: https://cheaperbox.com/sitemap.xml
+- Robots: https://cheaperbox.com/robots.txt

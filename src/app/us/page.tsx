@@ -12,9 +12,9 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = buildPageMetadata({
   title: `${SITE_NAME} US — Verified US Coupons & Exclusive Deals`,
   description:
-    "Discover verified US promo codes, affiliate discounts, and live deals powered by Feedico on CrazyOffers.",
+    "Discover verified US promo codes, affiliate discounts, and live deals powered by Feedico on cheaperbox.com.",
   path: "/us",
-  keywords: ["US promo codes", "US coupons", "CrazyOffers US", "verified discount codes USA"],
+  keywords: ["US promo codes", "US coupons", "cheaperbox.com US", "verified discount codes USA"],
   languages: {
     "en-US": "/us",
     "x-default": "/",
@@ -35,7 +35,7 @@ export default async function UsPage() {
       {result.status === "ok" && (
         <JsonLd
           data={buildOfferListSchema({
-            name: "Verified US Coupons on CrazyOffers",
+            name: "Verified US Coupons on cheaperbox.com",
             path: "/us",
             coupons: result.coupons,
           })}
@@ -44,7 +44,7 @@ export default async function UsPage() {
       <UsCouponsClient result={result} />
       <FaqSection
         title="US Coupons FAQ"
-        subtitle="Answers about finding and applying US promo codes on CrazyOffers."
+        subtitle="Answers about finding and applying US promo codes on cheaperbox.com."
         faqs={US_FAQS}
       />
       <Footer variant="full" />

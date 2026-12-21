@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 
 /** Site-wide branding, canonical origin, and verification constants. */
-export const SITE_NAME = "CrazyOffers";
-export const SITE_URL = "https://crazyoffers.in";
+export const SITE_NAME = "cheaperbox.com";
+export const SITE_URL = "https://cheaperbox.com";
 export const SITE_DESCRIPTION =
-  "Save more with verified coupons, promo codes, and exclusive deals from top brands on CrazyOffers.";
+  "Save more with verified coupons, promo codes, and exclusive deals from top brands on cheaperbox.com.";
 export const FEEDICO_SITE_VERIFICATION =
   "73ac7dd9c146508b576357b2b69adfee25827d205e83a3c4";
 
 export const SITE_KEYWORDS = [
-  "CrazyOffers",
+  "cheaperbox.com",
   "verified coupons",
   "promo codes",
   "discount codes",
@@ -59,13 +59,13 @@ export function buildPageMetadata({
       url,
       title: fullTitle,
       description,
-      images: [{ url: "/crazyoffers-logo.png", width: 1024, height: 512, alt: SITE_NAME }],
+      images: [{ url: "/logo.png", width: 960, height: 260, alt: SITE_NAME }],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: ["/crazyoffers-logo.png"],
+      images: ["/logo.png"],
     },
   };
 }

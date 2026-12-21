@@ -5,7 +5,7 @@ import { buildFaqSchema, type FaqItem } from "@/lib/seo";
 /** Visible Q&A section paired with FAQPage JSON-LD for SEO and Answer Engine Optimization. */
 export function FaqSection({
   title = "Frequently Asked Questions",
-  subtitle = "Quick answers about verified promo codes, savings, and offers on CrazyOffers.",
+  subtitle = "Quick answers about verified promo codes, savings, and offers on cheaperbox.com.",
   faqs,
 }: {
   title?: string;

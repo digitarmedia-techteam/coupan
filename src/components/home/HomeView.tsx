@@ -25,7 +25,7 @@ export async function HomeView() {
     <>
       <JsonLd
         data={buildOfferListSchema({
-          name: "Featured Coupons on CrazyOffers",
+          name: "Featured Coupons on cheaperbox.com",
           path: "/",
           coupons: featuredCoupons,
         })}

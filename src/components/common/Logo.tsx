@@ -7,12 +7,12 @@ import { SITE_NAME } from "@/lib/site";
 export function LogoMark({ className, priority = false }: { className?: string; priority?: boolean }) {
   return (
     <Image
-      src="/crazyoffers-logo.png"
+      src="/logo.png"
       alt={SITE_NAME}
-      width={1024}
-      height={512}
+      width={960}
+      height={260}
       priority={priority}
-      className={cn("h-16 w-auto object-contain", className)}
+      className={cn("h-12 w-auto object-contain", className)}
     />
   );
 }

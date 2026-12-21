@@ -13,9 +13,9 @@ import { getDeals } from "@/server/repositories/deals.repo";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = buildPageMetadata({
   title: "Deals",
-  description: "Browse verified promo codes, sales, and top brand deals on CrazyOffers.",
+  description: "Browse verified promo codes, sales, and top brand deals on cheaperbox.com.",
   path: "/deals",
-  keywords: ["today's deals", "promo codes", "brand sales", "CrazyOffers deals"],
+  keywords: ["today's deals", "promo codes", "brand sales", "cheaperbox.com deals"],
 });
 
 export default async function DealsPage() {

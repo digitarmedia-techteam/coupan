@@ -6,9 +6,9 @@ import { buildPageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Offer Wall",
-  description: "Explore curated rewards and partner offers on the CrazyOffers offer wall.",
+  description: "Explore curated rewards and partner offers on the cheaperbox.com offer wall.",
   path: "/edge",
-  keywords: ["offer wall", "rewards", "CrazyOffers offers"],
+  keywords: ["offer wall", "rewards", "cheaperbox.com offers"],
 });
 
 export default function EdgeOfferWallPage() {

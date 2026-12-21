@@ -67,7 +67,7 @@ export function OfferWallClient() {
       <iframe
         id="offerFrame"
         ref={iframeRef}
-        title="CrazyOffers Offer Wall"
+        title="cheaperbox.com Offer Wall"
         className="block h-[calc(100dvh-5rem)] w-full border-0"
         allow="clipboard-write"
       />

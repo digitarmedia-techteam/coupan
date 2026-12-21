@@ -8,17 +8,17 @@ export interface FaqItem {
 
 export const GLOBAL_FAQS: FaqItem[] = [
   {
-    question: "How do I use a CrazyOffers promo code at checkout?",
+    question: "How do I use a cheaperbox.com promo code at checkout?",
     answer:
-      "Click the coupon code box on CrazyOffers to copy the promo code, visit the retailer checkout page, and paste the code into the promo or discount field before paying.",
+      "Click the coupon code box on cheaperbox.com to copy the promo code, visit the retailer checkout page, and paste the code into the promo or discount field before paying.",
   },
   {
-    question: "Are coupons and deals on CrazyOffers free to use?",
+    question: "Are coupons and deals on cheaperbox.com free to use?",
     answer:
-      "Yes. CrazyOffers is 100% free for shoppers—no paid membership is required to browse promo codes, store deals, or shopping guides.",
+      "Yes. cheaperbox.com is 100% free for shoppers—no paid membership is required to browse promo codes, store deals, or shopping guides.",
   },
   {
-    question: "How does CrazyOffers verify coupon codes?",
+    question: "How does cheaperbox.com verify coupon codes?",
     answer:
       "Our team and partner affiliate feeds continuously sync active promotions and flag verified and expiring-today codes so shoppers avoid expired offers.",
   },
@@ -31,12 +31,12 @@ export const GLOBAL_FAQS: FaqItem[] = [
 
 export const US_FAQS: FaqItem[] = [
   {
-    question: "Where do CrazyOffers US (/us) promo codes come from?",
+    question: "Where do cheaperbox.com US (/us) promo codes come from?",
     answer:
-      "Coupons on the CrazyOffers US page are pulled live from connected affiliate partner feeds and curated promo catalogues so US shoppers get active codes and tracked offer links.",
+      "Coupons on the cheaperbox.com US page are pulled live from connected affiliate partner feeds and curated promo catalogues so US shoppers get active codes and tracked offer links.",
   },
   {
-    question: "How do I apply a US coupon code from CrazyOffers?",
+    question: "How do I apply a US coupon code from cheaperbox.com?",
     answer:
       "Click any code card to copy the promo code to your clipboard, then click Get Deal to open the merchant site and paste the code during checkout.",
   },
@@ -58,9 +58,9 @@ export function buildSiteSchemaGraph() {
         url: `${SITE_URL}/`,
         logo: {
           "@type": "ImageObject",
-          url: `${SITE_URL}/crazyoffers-logo.png`,
-          width: 1024,
-          height: 512,
+          url: `${SITE_URL}/logo.png`,
+          width: 960,
+          height: 260,
         },
       },
       {

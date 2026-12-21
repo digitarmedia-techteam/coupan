@@ -71,7 +71,7 @@ export function UsCouponsClient({ result }: { result: FeedicoFetchResult }) {
           <Container className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 font-medium text-white/90">
               <Globe className="size-3.5" />
-              CrazyOffers United States (/us)
+              cheaperbox.com United States (/us)
             </span>
             <Link href="/?region=global" className="font-semibold text-white underline-offset-4 hover:underline">
               Switch to Global Homepage (/)
