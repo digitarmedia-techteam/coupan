@@ -1,0 +1,89 @@
+# CouponHub — Public Marketplace (Full Stack)
+
+Public-facing CouponHub marketplace built from the finalized designs, now backed
+by **MySQL** via **mysql2** (no ORM). The UI is unchanged — every page that used
+mock data now reads from the database through a typed repository layer, and the
+same repositories are exposed as HTTP APIs.
+
+## Stack
+- **Next.js 16** (App Router) · React 19 · TypeScript
+- **Tailwind CSS v4** (design tokens in `globals.css` `@theme`)
+- **MySQL 8 / MariaDB** via **mysql2/promise** (raw SQL, no ORM)
+- lucide-react · self-hosted Inter (`@fontsource-variable/inter`)
+
+## Prerequisites
+- Node 18.18+ (tested on 22)
+- A running MySQL 8 or MariaDB instance
+
+## Setup
+```bash
+npm install
+cp .env.example .env.local      # then edit credentials
+npm run db:setup                # applies db/schema.sql + db/seed.sql
+npm run dev                     # http://localhost:3000
+```
+`npm run db:setup` creates every table and loads seed data identical to the
+original mock content, so the site looks the same — now served from the DB.
+
+Environment variables (`.env.local`):
+```
+DATABASE_HOST=127.0.0.1
+DATABASE_PORT=3306
+DATABASE_USER=couponhub
+DATABASE_PASSWORD=your_password
+DATABASE_NAME=couponhub
+```
+
+## Architecture — how data flows
+```
+DB (MySQL)
+  └─ src/lib/db.ts                 mysql2 connection pool + query helpers
+       └─ src/server/repositories  typed SQL → domain types (map snake_case → camelCase)
+            ├─ used directly by async Server Components (pages)  ← no HTTP hop
+            └─ used by API route handlers (src/app/api/*)        ← HTTP for clients
+```
+Pages call repositories **directly** (fast, server-side) rather than fetching
+their own API — the idiomatic App Router pattern. The `/api/*` routes wrap the
+same repositories so external clients (or a future mobile app) get the same data.
+
+## API routes
+| Method | Route             | Returns                                                        |
+|--------|-------------------|---------------------------------------------------------------|
+| GET    | `/api/stores`     | `{ stores, trendingBrands, trustedBrands }`                   |
+| GET    | `/api/coupons`    | `{ hero, featured, trustBar }`                                |
+| GET    | `/api/deals`      | `{ deals }`                                                   |
+| GET    | `/api/blog`       | `{ featuredArticle, latestArticles, guides, categories, … }` |
+| POST   | `/api/newsletter` | `{ subscribed, alreadySubscribed }` — validates + de-dupes    |
+
+## Structure (backend additions)
+```
+db/
+├─ schema.sql               # all tables
+└─ seed.sql                 # seed data (mirrors original mock content)
+scripts/db-setup.mjs        # npm run db:setup
+src/
+├─ lib/db.ts                # mysql2 pool + query() / queryOne()
+├─ server/repositories/     # stores / coupons / deals / blog / newsletter
+└─ app/api/                 # route handlers (stores, coupons, deals, blog, newsletter)
+```
+
+## What moved to the DB vs. what stayed
+- **In the database (dynamic content):** stores, trending & trusted brands,
+  coupons (hero + featured), trust bar, deals, blog articles, guides, categories,
+  trending-this-week, tags, upcoming sales.
+- **Still static app config (not content):** nav links & footer columns
+  (`src/data/navigation.ts`) and the Deals filter controls
+  (`src/data/deals.ts`) — these are UI structure, not marketplace data.
+
+## Notes
+- Pages are `dynamic` (`force-dynamic`) so they read fresh DB data per request
+  and the production build never needs a DB connection.
+- The newsletter API is live; wiring the footer form to it is a one-line `fetch`
+  (left untouched to keep the UI exactly as delivered).
+- Verified end-to-end against MariaDB: all routes, page rendering, and the
+  newsletter write path.
+
+## Next steps (auth phase)
+`users` and `newsletter_subscribers` tables exist. The OTP/JWT + bcrypt login
+flow is the natural next slice: add `/api/auth/request-otp` + `/api/auth/verify`,
+issue a JWT, and wire the existing (currently mocked) LoginModal to them.
