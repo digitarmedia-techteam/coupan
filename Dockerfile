@@ -24,7 +24,7 @@ RUN npm run build
 FROM base AS runner
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV PORT=3000
+ENV PORT=3014
 ENV HOSTNAME="0.0.0.0"
 
 RUN apk add --no-cache tini \
@@ -37,7 +37,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
 USER nextjs
 
-EXPOSE 3000
+EXPOSE 3014
 
 STOPSIGNAL SIGTERM
 
