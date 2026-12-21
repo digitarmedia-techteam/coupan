@@ -10,3 +10,6 @@ npm-debug.log*
 *.tsbuildinfo
 Dockerfile
 .dockerignore
+docker-compose.yml
+compose.yml
+compose.yaml
