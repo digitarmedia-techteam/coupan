@@ -11,6 +11,9 @@ import { ShoppingGuideCard } from "@/components/blog/ShoppingGuideCard";
 import { BlogSidebarColumns } from "@/components/blog/BlogSidebar";
 import { Newsletter } from "@/components/common/Newsletter";
 import { Footer } from "@/components/layout/Footer";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBlogSchema, buildBreadcrumbSchema } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/site";
 import {
   getFeaturedArticle, getLatestArticles, getShoppingGuides, getBlogCategories,
   getTrendingThisWeek, getBlogPopularTags, getBlogTags, getUpcomingSales,
@@ -18,11 +21,12 @@ import {
 import { getTrendingBrands } from "@/server/repositories/stores.repo";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Blog",
   description: "Shopping guides, money-saving tips, and sale alerts from CrazyOffers.",
-  alternates: { canonical: "/blog" },
-};
+  path: "/blog",
+  keywords: ["shopping guides", "saving tips", "sale alerts", "CrazyOffers blog"],
+});
 
 export default async function BlogPage() {
   const [
@@ -33,8 +37,17 @@ export default async function BlogPage() {
     getTrendingThisWeek(), getBlogPopularTags(), getBlogTags(), getUpcomingSales(), getTrendingBrands(),
   ]);
 
+  const allArticles = [...(featuredArticle ? [featuredArticle] : []), ...latestArticles];
+
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+        ])}
+      />
+      <JsonLd data={buildBlogSchema(allArticles)} />
       <BlogHero popularTags={popularTags} />
 
       <section className="py-12">

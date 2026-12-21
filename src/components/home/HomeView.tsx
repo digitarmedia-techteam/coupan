@@ -7,6 +7,9 @@ import { TrustBar } from "@/components/home/TrustBar";
 import { CouponCard } from "@/components/home/CouponCard";
 import { Footer } from "@/components/layout/Footer";
 import { BrandWordmark } from "@/components/common/Logo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { FaqSection } from "@/components/seo/FaqSection";
+import { buildOfferListSchema, GLOBAL_FAQS } from "@/lib/seo";
 import { getFeaturedCoupons, getHeroCoupon, getTrustBar } from "@/server/repositories/coupons.repo";
 import { getTrustedBrands } from "@/server/repositories/stores.repo";
 
@@ -20,6 +23,13 @@ export async function HomeView() {
 
   return (
     <>
+      <JsonLd
+        data={buildOfferListSchema({
+          name: "Featured Coupons on CrazyOffers",
+          path: "/",
+          coupons: featuredCoupons,
+        })}
+      />
       {heroCoupon && <HomeHero heroCoupon={heroCoupon} />}
 
       <Container className="pb-4">
@@ -60,6 +70,8 @@ export async function HomeView() {
           </div>
         </Container>
       </section>
+
+      <FaqSection faqs={GLOBAL_FAQS} />
 
       <Footer variant="full" />
     </>

@@ -50,7 +50,7 @@ const US_TIMEZONES = new Set([
 ]);
 
 const CRAWLER_UA_RE =
-  /bot|crawl|spider|slurp|mediapartners|facebookexternalhit|twitterbot|linkedinbot|feedico|applebot|duckduckbot|yandex|baiduspider/i;
+  /bot|crawl|spider|slurp|mediapartners|facebookexternalhit|twitterbot|linkedinbot|feedico|applebot|duckduckbot|yandex|baiduspider|gptbot|oai-searchbot|chatgpt-user|perplexitybot|claudebot|anthropic-ai|google-extended|bytespider|ccbot|meta-externalagent/i;
 
 export function isCrawlerUserAgent(userAgent: string | null | undefined): boolean {
   return !!userAgent && CRAWLER_UA_RE.test(userAgent);

@@ -8,5 +8,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified,
     changeFrequency,
     priority,
+    ...(path === "/" || path === "/us"
+      ? {
+          alternates: {
+            languages: {
+              "en-US": `${SITE_URL}/us`,
+              "x-default": `${SITE_URL}/`,
+            },
+          },
+        }
+      : {}),
   }));
 }

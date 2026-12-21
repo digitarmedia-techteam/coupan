@@ -3,11 +3,17 @@ import { cookies, headers } from "next/headers";
 import { HomeView } from "@/components/home/HomeView";
 import { UsAutoRedirect } from "@/components/home/UsAutoRedirect";
 import { CO_REGION_COOKIE } from "@/lib/geo";
+import { buildPageMetadata, SITE_DESCRIPTION } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = buildPageMetadata({
+  description: SITE_DESCRIPTION,
+  path: "/",
+  languages: {
+    "en-US": "/us",
+    "x-default": "/",
+  },
+});
 
 export default async function HomePage() {
   const [hdrs, jar] = await Promise.all([headers(), cookies()]);

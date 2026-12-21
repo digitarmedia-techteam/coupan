@@ -1,7 +1,8 @@
 import type { NavLink, FooterColumn } from "@/types";
 
 export const NAV_LINKS: NavLink[] = [
-  { label: "Home", href: "/" },
+  { label: "Global", href: "/" },
+  { label: "US", href: "/us" },
   { label: "Stores", href: "/stores" },
   { label: "Deals", href: "/deals" },
   { label: "Blog", href: "/blog" },

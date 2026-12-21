@@ -5,20 +5,31 @@ import { DealRow } from "@/components/deals/DealRow";
 import { DealsFilterSidebar } from "@/components/deals/DealsFilterSidebar";
 import { Pagination } from "@/components/common/Pagination";
 import { Footer } from "@/components/layout/Footer";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildBreadcrumbSchema, buildDealsSchema } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/site";
 import { getDeals } from "@/server/repositories/deals.repo";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Deals",
   description: "Browse verified promo codes, sales, and top brand deals on CrazyOffers.",
-  alternates: { canonical: "/deals" },
-};
+  path: "/deals",
+  keywords: ["today's deals", "promo codes", "brand sales", "CrazyOffers deals"],
+});
 
 export default async function DealsPage() {
   const deals = await getDeals();
 
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Deals", path: "/deals" },
+        ])}
+      />
+      <JsonLd data={buildDealsSchema(deals)} />
       <section className="py-8">
         <Container>
           <div className="mb-8 sm:max-w-xl">
