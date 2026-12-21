@@ -41,6 +41,6 @@ EXPOSE 3014
 
 STOPSIGNAL SIGTERM
 
-# Run tini as PID 1 with -g (process-group signal forwarding) to reap any zombie processes
-ENTRYPOINT ["/sbin/tini", "-g", "--"]
+# Run tini as PID 1 (-s subreaper, -g process-group signaling) to reap all zombie processes
+ENTRYPOINT ["/sbin/tini", "-s", "-g", "--"]
 CMD ["node", "server.js"]
