@@ -83,6 +83,42 @@ src/
 - Verified end-to-end against MariaDB: all routes, page rendering, and the
   newsletter write path.
 
+## Admin panel (`/admin`)
+Content management for stores, coupons, deals, homepage blocks, blog cards and
+newsletter subscribers.
+
+**One-time setup**
+1. Add a session secret (at least 32 random characters) to `.env` / `.env.local`:
+   ```
+   SESSION_SECRET=<output of: node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))">
+   ```
+2. Apply the admin migration — **on an existing database use this, never `db:setup`**
+   (`db:setup` drops every table):
+   ```bash
+   npm run db:migrate
+   ```
+3. Create the first admin (prompts for a password, min 12 chars):
+   ```bash
+   npm run admin:create -- you@example.com --name="Your Name"
+   ```
+   Re-running it for the same email resets the password and signs out that
+   user's existing sessions. Use `--role=editor` for content-only accounts.
+4. Sign in at `/admin/login`.
+
+**Roles:** `admin` — everything, including subscribers and CSV export.
+`editor` — all content sections, no subscriber data.
+
+**How it fits together**
+- `db/migrations/*.sql` — additive migrations, tracked in `schema_migrations`.
+- `src/server/auth/` — scrypt password hashing, signed session cookie (8 h),
+  `requireStaff()` / `requireAdmin()` checks, in-memory login rate limit.
+- `src/server/admin/resources.ts` — one entry per editable table (fields,
+  validation, list columns). Adding a section = adding an entry here.
+- `src/server/admin/crud.ts` — generic, parameterised CRUD driven by that config.
+- `src/app/admin/actions.ts` — Server Actions; each one checks auth itself.
+- `src/proxy.ts` only redirects visitors with no session cookie; it is not the
+  security boundary.
+
 ## Next steps (auth phase)
 `users` and `newsletter_subscribers` tables exist. The OTP/JWT + bcrypt login
 flow is the natural next slice: add `/api/auth/request-otp` + `/api/auth/verify`,

@@ -6,11 +6,23 @@ import {
   isCrawlerUserAgent,
   isForceGlobalSearch,
 } from "@/lib/geo";
+import { ADMIN_SESSION_COOKIE } from "@/server/auth/constants";
 
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 
 export function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
+
+  // Admin: optimistic redirect when there is no session cookie at all. The real
+  // check (signature, expiry, role) happens in src/server/auth/dal.ts.
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    if (pathname === "/admin/login" || request.cookies.has(ADMIN_SESSION_COOKIE)) {
+      return NextResponse.next();
+    }
+    const login = new URL("/admin/login", request.url);
+    login.searchParams.set("next", pathname);
+    return NextResponse.redirect(login);
+  }
 
   if (pathname === "/US") {
     return NextResponse.redirect(new URL("/us", request.url));
@@ -61,5 +73,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/us", "/US"],
+  matcher: ["/", "/us", "/US", "/admin", "/admin/:path*"],
 };

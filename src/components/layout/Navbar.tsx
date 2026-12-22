@@ -19,6 +19,9 @@ export function Navbar() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+  // The admin panel has its own chrome.
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return null;
+
   return (
     <header className="pointer-events-none sticky top-0 z-40 px-3 pt-3 sm:px-6 lg:px-8">
       <nav className="liquid-glass pointer-events-auto mx-auto flex h-[68px] max-w-[var(--container-page)] items-center gap-3 rounded-full px-3 sm:px-4">
